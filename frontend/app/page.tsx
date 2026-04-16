@@ -4,16 +4,17 @@ import Search from "./components/Search";
 import DeleteButton from "./components/DeleteButton";
 import Pagination from "./components/Pagination";
 
-export default async function HomePage({
-  searchParams,
-}: {
+interface PageProps {
   searchParams: Promise<{ q?: string; page?: string }>;
-}) {
+}
+
+export default async function HomePage({ searchParams }: PageProps) {
   const params = await searchParams;
+  const searchTerm = params.q ?? "";
   const currentPage = params.page ? parseInt(params.page, 10) : 1;
 
   const data = await api.getSnippets({
-    q: params.q,
+    q: searchTerm,
     page: currentPage,
   });
 
@@ -29,7 +30,7 @@ export default async function HomePage({
         </Link>
       </div>
 
-      <Search />
+      <Search initialValue={searchTerm} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {data.items.length > 0 ? (
@@ -67,7 +68,7 @@ export default async function HomePage({
           ))
         ) : (
           <div className="col-span-full text-center text-gray-500 py-10">
-            За запитом «{params.q}» сніпети не знайдені.
+            За запитом «{searchTerm}» сніпети не знайдені.
           </div>
         )}
       </div>

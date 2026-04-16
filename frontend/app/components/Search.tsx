@@ -3,11 +3,11 @@
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 
-export default function Search() {
+export default function Search({ initialValue }: { initialValue: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const currentQuery = searchParams.get("q") || "";
+  const currentQuery = searchParams.get("q") || initialValue || "";
   const [query, setQuery] = useState(currentQuery);
 
   useEffect(() => {
